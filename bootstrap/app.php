@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Middleware\AdminMiddleware;
+use App\Http\Middleware\AdminRedirect;
 use App\Http\Middleware\UserMiddleware;
+use App\Http\Middleware\UserRedirect;
+use App\Models\Admin;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -23,8 +26,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // $middleware->append(UserMiddleware::class);
 
         $middleware->alias([
-            'auth.admin' => AdminMiddleware::class,
-            'auth.user' => UserMiddleware::class
+            'auth:admin' => AdminMiddleware::class,
+            'guest:admins' => AdminRedirect::class,
+            'auth:user' => UserMiddleware::class,
+            'guest:users' => UserRedirect::class
         ]);
         
     })

@@ -31,7 +31,7 @@
                                         </div>
                                     @endif
                                 </div>
-                                <form action="{{ route('auth.login.process') }}" method="POST">
+                                <form action="{{ route('admin.auth.login.process') }}" method="POST">
                                     @csrf
                                     <div class="row gy-3 overflow-hidden">
                                         <div class="col-12">
@@ -59,14 +59,7 @@
                                         </div>
                                     </div>
                                 </form>
-                                <div class="row">
-                                    <div class="col-12">
-                                        <hr class="mt-5 mb-4 border-secondary-subtle">
-                                        <div class="d-flex gap-2 gap-md-4 flex-column flex-md-row justify-content-center">
-                                           <a href="{{ route('auth.register.show') }}" class="link-secondary text-decoration-none">Create new account</a>
-                                        </div>
-                                    </div>
-                                </div>
+
                             </div>
                         </div>
                     </div>

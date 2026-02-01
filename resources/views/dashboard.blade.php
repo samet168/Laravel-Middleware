@@ -28,13 +28,12 @@
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#!" id="accountDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Hello, Mohit</a>
                             <ul class="dropdown-menu border-0 shadow bsb-zoomIn" aria-labelledby="accountDropdown">                          
-   <li>
-    <form action="{{ route('auth.logout') }}" method="POST" class="d-inline">
-        @csrf
-        <button type="submit" class="dropdown-item">Logout</button>
-    </form>
-</li>
 
+                        <li>
+                            {{-- <a class="dropdown-item" href="{{ route('auth.logout')   }}">Logout</a> --}}
+                            <a class="dropdown-item" href="{{ route('admin.auth.logout') }}">Logout</a>
+
+                        </li>
                             </ul>
                         </li>
                     </ul>

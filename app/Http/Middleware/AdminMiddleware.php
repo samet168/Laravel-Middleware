@@ -17,10 +17,8 @@ class AdminMiddleware
     public function handle(Request $request, Closure $next): Response
     {
         if(Auth::guard('admin')->check()){
-           return $next($request);
-        }else{
-            return redirect()->route('admin.auth.login.show');
+           return redirect()->route('admin.auth.login.show');
         }
-        
+        return $next($request);
     }
 }

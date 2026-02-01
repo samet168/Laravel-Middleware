@@ -35,16 +35,32 @@ return [
     |
     */
 
-    'guards' => [
-        'users' => [
-            'driver' => 'session',
-            'provider' => 'users',
-        ],
-        'admin' =>[
-            'driver' => 'session',
-            'provider' => 'admin',
-        ]
+'guards' => [
+    'web' => [
+        'driver' => 'session',
+        'provider' => 'users', // guard សម្រាប់ user ពេញនិយម
     ],
+
+    'admin' => [
+        'driver' => 'session',
+        'provider' => 'admins', // guard សម្រាប់ admin
+    ],
+],
+
+'providers' => [
+    'users' => [
+        'driver' => 'eloquent',
+        'model' => App\Models\User::class,
+    ],
+
+    'admins' => [
+        'driver' => 'eloquent',
+        'model' => App\Models\Admin::class, // Model អ្នកគ្រប់គ្រង
+    ],
+],
+
+
+
 
     /*
     |--------------------------------------------------------------------------
@@ -63,17 +79,17 @@ return [
     |
     */
 
-    'providers' => [
-        'users' => [
-            'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', App\Models\User::class),
-        ],
+    // 'providers' => [
+    //     'users' => [
+    //         'driver' => 'eloquent',
+    //         'model' => App\Models\User::class,
+    //     ],
 
-        'admin' => [
-            'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', App\Models\Admin::class),
-        ],
-    ],
+    //     'admin' => [
+    //         'driver' => 'eloquent',
+    //         'model' => App\Models\Admin::class,
+    //     ],
+    // ],
 
     /*
     |--------------------------------------------------------------------------

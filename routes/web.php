@@ -19,7 +19,7 @@ Route::prefix('/user')->group(function () {
        
     });//guest អនុញ្ញាតអោយប្រើ ទោះមិនមានបានឆ្លងកាត់ content refresh ក៏ប្រើបាន
 
-    Route::middleware('auth.user')->group(function () {
+    Route::middleware('auth:user')->group(function () {
          Route::get('/logout', [AuthController::class, 'logout'])->name('auth.logout');
         Route::get('/teacher', [DashboardCotroller::class, 'teacherDashboard'])->name('teacher.dashboard');
         Route::get('/student', [DashboardCotroller::class, 'studentDashboard'])->name('student.dashboard');
@@ -32,11 +32,12 @@ Route::prefix('/user')->group(function () {
 
 Route::prefix('/admin')->name('admin.')->group(function () {
     Route::middleware('guest:admin')->group(function () {
+        
         Route::get('/', [AdminAuthController::class, 'login'])->name('auth.login.show');
         Route::POst('/login', [AdminAuthController::class, 'loginProcess'])->name('auth.login.process');
     });//guest អនុញ្ញាតអោយប្រើ ទោះមិនមានបានឆ្លងកាត់ content refresh ក៏ប្រើបាន
 
-    Route::middleware('auth.admin')->group(function () {
+    Route::middleware('auth:admin')->group(function () {
         Route::get('/dashboard', [DashboardCotroller::class, 'dashboard'])->name('dashboard');
         Route::get('/logout', [AdminAuthController::class, 'logout'])->name('auth.logout');
 
